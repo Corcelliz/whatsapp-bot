@@ -31,7 +31,11 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "test": "node --test",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm test"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -41,6 +45,10 @@
     "qrcode-terminal": "^0.12.0"
   },
   "devDependencies": {
-    "patch-package": "^8.0.1"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "patch-package": "^8.0.1",
+    "prettier": "^3.10.2"
   }
 }
