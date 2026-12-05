@@ -32,7 +32,7 @@ async function main() {
     {
       model: config.geminiModel,
       restrito: config.allowedNumbers.size > 0,
-      chaveGemini: { caracteres: config.geminiApiKey.length, inicio: config.geminiApiKey.slice(0, 4) },
+      chaveGeminiConfigurada: true,
     },
     'iniciando o bot',
   );
