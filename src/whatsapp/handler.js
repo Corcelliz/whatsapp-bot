@@ -77,7 +77,8 @@ export function createMessageHandler({ sock, askGemini, config, logger }) {
     logger.debug({ jid: key.remoteJid, fromMe: !!key.fromMe, id: key.id }, 'mensagem recebida');
 
     // Só responde a si mesmo no chat "Você", se habilitado e se não for eco do próprio bot.
-    const selfChat = !!key.fromMe && config.respondToSelf && isSelfChat(key.remoteJid) && !sentIds.has(key.id);
+    const selfChat =
+      !!key.fromMe && config.respondToSelf && isSelfChat(key.remoteJid) && !sentIds.has(key.id);
     if (key.fromMe && !selfChat) return;
 
     if (!selfChat && !isAllowed(key, config.allowedNumbers)) {

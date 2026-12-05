@@ -33,21 +33,28 @@ test('texto vazio vira GeminiError empty', async () => {
 });
 
 test('status 429 vira rate_limit', async () => {
-  const client = fakeClient(() => { throw Object.assign(new Error('quota'), { status: 429 }); });
+  const client = fakeClient(() => {
+    throw Object.assign(new Error('quota'), { status: 429 });
+  });
   const ask = createGeminiClient({ ...opts, client });
   await assert.rejects(ask('oi'), (e) => e instanceof GeminiError && e.kind === 'rate_limit');
 });
 
 test('estouro de tempo vira timeout', async () => {
-  const client = fakeClient((req) => new Promise((_, reject) => {
-    req.config.abortSignal.addEventListener('abort', () => reject(new Error('aborted')));
-  }));
+  const client = fakeClient(
+    (req) =>
+      new Promise((_, reject) => {
+        req.config.abortSignal.addEventListener('abort', () => reject(new Error('aborted')));
+      }),
+  );
   const ask = createGeminiClient({ ...opts, timeoutMs: 20, client });
   await assert.rejects(ask('oi'), (e) => e instanceof GeminiError && e.kind === 'timeout');
 });
 
 test('outro erro vira api', async () => {
-  const client = fakeClient(() => { throw new Error('boom'); });
+  const client = fakeClient(() => {
+    throw new Error('boom');
+  });
   const ask = createGeminiClient({ ...opts, client });
   await assert.rejects(ask('oi'), (e) => e instanceof GeminiError && e.kind === 'api');
 });

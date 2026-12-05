@@ -9,14 +9,24 @@ const logger = { debug() {}, info() {}, warn() {}, error() {} };
 function setup({ ask = async () => 'resposta', config = {} } = {}) {
   const events = [];
   const sock = {
-    readMessages: async () => { events.push('read'); },
-    sendPresenceUpdate: async (p) => { events.push(`presence:${p}`); },
-    sendMessage: async (jid, content, opts) => { events.push('send'); sock.sent.push({ jid, content, opts }); },
+    readMessages: async () => {
+      events.push('read');
+    },
+    sendPresenceUpdate: async (p) => {
+      events.push(`presence:${p}`);
+    },
+    sendMessage: async (jid, content, opts) => {
+      events.push('send');
+      sock.sent.push({ jid, content, opts });
+    },
     sent: [],
     user: { id: '5511912345678:7@s.whatsapp.net', lid: '99887766:7@lid' },
   };
   const asked = [];
-  const askGemini = async (t) => { asked.push(t); return ask(t); };
+  const askGemini = async (t) => {
+    asked.push(t);
+    return ask(t);
+  };
   const cfg = { maxInputChars: 100, allowedNumbers: new Set(), botName: 'Bot', ...config };
   const handle = createMessageHandler({ sock, askGemini, config: cfg, logger });
   return { sock, asked, events, handle };
@@ -87,23 +97,38 @@ test('áudio e imagem recebem o aviso de que só texto é entendido', async () =
 });
 
 test('cada tipo de GeminiError vira a resposta amigável certa', async () => {
-  const cases = { rate_limit: REPLIES.rateLimit, timeout: REPLIES.timeout, empty: REPLIES.empty, api: REPLIES.error };
+  const cases = {
+    rate_limit: REPLIES.rateLimit,
+    timeout: REPLIES.timeout,
+    empty: REPLIES.empty,
+    api: REPLIES.error,
+  };
   for (const [kind, expected] of Object.entries(cases)) {
-    const { sock, handle } = setup({ ask: async () => { throw new GeminiError(kind, 'x'); } });
+    const { sock, handle } = setup({
+      ask: async () => {
+        throw new GeminiError(kind, 'x');
+      },
+    });
     await handle({ type: 'notify', messages: [text('oi')] });
     assert.deepEqual(sock.sent[0].content, { text: expected }, kind);
   }
 });
 
 test('erro inesperado não propaga e responde com a mensagem genérica', async () => {
-  const { sock, handle } = setup({ ask: async () => { throw new TypeError('inesperado'); } });
+  const { sock, handle } = setup({
+    ask: async () => {
+      throw new TypeError('inesperado');
+    },
+  });
   await handle({ type: 'notify', messages: [text('oi')] });
   assert.deepEqual(sock.sent[0].content, { text: REPLIES.error });
 });
 
 test('falha no envio não derruba o handler', async () => {
   const { sock, handle } = setup();
-  sock.sendMessage = async () => { throw new Error('rede'); };
+  sock.sendMessage = async () => {
+    throw new Error('rede');
+  };
   await assert.doesNotReject(handle({ type: 'notify', messages: [text('oi')] }));
 });
 
@@ -136,7 +161,10 @@ test('respondToSelf ligado: responde no chat Você (JID de telefone e @lid)', as
 
 test('respondToSelf ligado: mensagem própria em outra conversa continua ignorada', async () => {
   const { sock, handle } = setup({ config: { respondToSelf: true } });
-  await handle({ type: 'notify', messages: [text('oi', { fromMe: true, remoteJid: '5511000000000@s.whatsapp.net' })] });
+  await handle({
+    type: 'notify',
+    messages: [text('oi', { fromMe: true, remoteJid: '5511000000000@s.whatsapp.net' })],
+  });
   assert.equal(sock.sent.length, 0);
 });
 
@@ -151,7 +179,9 @@ test('respondToSelf: o eco da resposta do próprio bot não gera loop', async ()
 });
 
 test('respondToSelf: lista de permitidos não bloqueia o chat Você', async () => {
-  const { sock, handle } = setup({ config: { respondToSelf: true, allowedNumbers: new Set(['5511000000000']) } });
+  const { sock, handle } = setup({
+    config: { respondToSelf: true, allowedNumbers: new Set(['5511000000000']) },
+  });
   await handle({ type: 'notify', messages: [text('oi', { fromMe: true })] });
   assert.equal(sock.sent.length, 1);
 });

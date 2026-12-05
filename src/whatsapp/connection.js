@@ -12,8 +12,7 @@ const FATAL_REASONS = new Set([DisconnectReason.loggedOut, DisconnectReason.conn
 const FATAL_HELP = {
   [DisconnectReason.loggedOut]:
     'O WhatsApp encerrou esta sessão (dispositivo removido). Apague a pasta de sessão e rode de novo para escanear um novo QR.',
-  [DisconnectReason.connectionReplaced]:
-    'Outra instância do bot abriu a mesma sessão. Deixe só uma rodando.',
+  [DisconnectReason.connectionReplaced]: 'Outra instância do bot abriu a mesma sessão. Deixe só uma rodando.',
 };
 
 /**
@@ -52,7 +51,10 @@ export async function startWhatsApp({ config, logger, createHandler, onFatal }) 
     try {
       ({ version } = await fetchLatestBaileysVersion());
     } catch (err) {
-      logger.warn({ err: err?.message }, 'não consegui checar a versão do WhatsApp Web; usando a padrão do Baileys');
+      logger.warn(
+        { err: err?.message },
+        'não consegui checar a versão do WhatsApp Web; usando a padrão do Baileys',
+      );
     }
 
     const sock = makeWASocket({
