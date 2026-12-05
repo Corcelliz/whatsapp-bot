@@ -1,9 +1,28 @@
 {
-  "name": "chatbot-whatsapp",
-  "version": "0.1.0",
+  "name": "whatsapp-bot",
+  "version": "1.0.0",
   "private": true,
   "author": "Guilherme Corcelli",
   "description": "Chatbot de WhatsApp (Baileys) com Google Gemini, stateless, para rodar localmente.",
+  "license": "MIT",
+  "homepage": "https://github.com/Corcelliz/whatsapp-bot#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Corcelliz/whatsapp-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Corcelliz/whatsapp-bot/issues"
+  },
+  "keywords": [
+    "whatsapp",
+    "chatbot",
+    "baileys",
+    "gemini",
+    "google-gemini",
+    "nodejs",
+    "ai",
+    "portfolio"
+  ],
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -14,7 +33,6 @@
     "test": "node --test",
     "postinstall": "patch-package"
   },
-  "license": "MIT",
   "dependencies": {
     "@google/genai": "^3.6.1",
     "@whiskeysockets/baileys": "7.0.0-rc14",
