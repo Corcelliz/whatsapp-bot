@@ -1,11 +1,22 @@
 # Chatbot de WhatsApp com Gemini
 
-![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-3c873a) ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue) ![Testes](https://img.shields.io/badge/testes-34%20passando-brightgreen)
+[![CI](https://github.com/Corcelliz/whatsapp-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/Corcelliz/whatsapp-bot/actions/workflows/ci.yml) ![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-3c873a) ![Baileys](https://img.shields.io/badge/WhatsApp-Baileys-25d366) ![Gemini](https://img.shields.io/badge/IA-Google%20Gemini-4285f4) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
 Bot de WhatsApp que conversa em diálogo livre e tira dúvidas, usando a biblioteca não oficial
 [Baileys](https://github.com/WhiskeySockets/Baileys) e a API gratuita do Google Gemini.
 Roda localmente e **não tem memória**: cada mensagem é respondida de forma independente.
 Projeto de estudo e portfólio.
+
+> **English summary.** A WhatsApp chatbot built with Node.js, [Baileys](https://github.com/WhiskeySockets/Baileys)
+> (unofficial WhatsApp Web library) and the free tier of Google Gemini. It answers private text messages in
+> free-form conversation, runs locally and is stateless (no conversation memory). Highlights: dependency-injected
+> message handler (34 tests run with no network and no WhatsApp), typed Gemini errors that map to friendly replies,
+> exponential-backoff reconnection, loop protection for single-number testing, a one-line Baileys patch for the
+> WhatsApp 405 error, and CI with ESLint, Prettier and `node --test`.
+>
+> **Quick start:** `npm install`, copy `.env.example` to `.env` and set `GEMINI_API_KEY`, run `npm start`, scan
+> the QR code with a **secondary** WhatsApp number. Run `npm run check` for lint, format check and tests.
+> This is a study project; Baileys is unofficial and unaffiliated with WhatsApp or Meta, so use it at your own risk.
 
 ## Demonstração
 
@@ -76,13 +87,17 @@ Para testar com um único número, use `RESPOND_TO_SELF=true`: o bot responde à
 
 Dica de segurança: preencha `ALLOWED_NUMBERS` com o seu número pessoal enquanto estiver testando.
 
-## Testes
+## Testes e qualidade
 
 ```bash
-npm test
+npm test             # testes (node --test)
+npm run lint         # ESLint
+npm run format:check # Prettier
+npm run check        # os três acima, como no CI
 ```
 
 Os testes não usam rede nem WhatsApp: o handler e o cliente do Gemini recebem dependências falsas.
+O CI do GitHub roda `lint`, `format:check` e `test` a cada push e pull request.
 
 ## Estrutura
 
@@ -99,6 +114,7 @@ src/
 test/                      node --test
 auth/                      sessão do WhatsApp (ignorada pelo Git)
 docs/superpowers/          desenho e plano do projeto
+.github/                  CI (Actions), Dependabot e templates
 ```
 
 ## Limites e cuidados
@@ -130,6 +146,10 @@ docs/superpowers/          desenho e plano do projeto
 ## Aviso
 
 Projeto de estudo. O Baileys não é oficial e não tem relação com o WhatsApp ou a Meta; use por sua conta e risco.
+
+## Contribuindo e segurança
+
+Veja [CONTRIBUTING.md](CONTRIBUTING.md) e [SECURITY.md](SECURITY.md). Mudanças estão em [CHANGELOG.md](CHANGELOG.md).
 
 ## Licença
 
